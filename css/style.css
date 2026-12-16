@@ -290,6 +290,12 @@ body {
     font-size: 9px;
 }
 
+.activity-form-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 12px;
+}
+
 
 /* DIAGRAMMER */
 .charts {
@@ -727,8 +733,9 @@ body {
 }
 
 #transaction-form button {
-    width: 100%;
+    width: 40%;
     margin-top: 8px;
+    justify-content: center;
 }
 
 
@@ -840,6 +847,9 @@ body {
     .motivation-card {
         grid-column: span 2;
     }
+    .activity-form-layout {
+    grid-template-columns: 1fr; 
+}
 }
 
 @media (max-width: 700px) {
@@ -861,7 +871,21 @@ body {
     .charts {
         grid-template-columns: 1fr;
     }
+    .activity-row {
+        grid-template-columns: 0.7fr 1.2fr 0.8fr 0.7fr 0.9fr auto;
+        gap: 3px;
+        font-size: 8px;
+    }
+
+    .activity-row button {
+        justify-self: end;
+        padding: 5px;
+        font-size: 9px;
+        white-space: nowrap;
+    }
+  
 }
+    
 
 @media (max-width: 500px) {
 
@@ -920,8 +944,4 @@ body {
         display: flex;
     }
 
-    .activity-row {
-        grid-template-columns: 0.8fr 1.2fr 1fr 0.9fr;
-        font-size: 8px;
-    }
 }

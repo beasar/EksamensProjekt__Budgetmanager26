@@ -286,7 +286,7 @@ class Transaction {
 //opretter næste måneds betaling for faste transaktioner
 function addNextRecurringTransactions() {
 
-    // Find dagens dato
+    //fFind dagens dato
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
@@ -297,22 +297,22 @@ function addNextRecurringTransactions() {
 
     recurringTransactions.forEach(function (transaction) {
 
-        // Lav transaktionens dato om til et dato-objekt
+        // lav transaktionens dato om til et dato-objekt
         const transactionDate = new Date(transaction.date + "T00:00:00");
 
-        // Spring over, hvis datoen endnu ikke er nået
+        // spring over, hvis datoen endnu ikke er nået
         if (Number.isNaN(transactionDate.getTime()) || transactionDate > today) {
             return;
         }
 
-        // Beregn næste måned
+        //beregn næste måned
         const nextDate = new Date(transactionDate);
         const originalDay = transactionDate.getDate();
 
         nextDate.setDate(1);
         nextDate.setMonth(nextDate.getMonth() + 1);
 
-        // Sørg for at datoen også virker i måneder med færre dage
+        // sørg for at datoen også virker i måneder med færre dage
         const lastDay = new Date(
             nextDate.getFullYear(),
             nextDate.getMonth() + 1,
@@ -364,8 +364,9 @@ function addNextRecurringTransactions() {
 
 // FUNKTION:: saveTransactions gemmer transaktionerne i LocalStorage
 function saveTransactions() {
-
-    localStorage.setItem(storageName, JSON.stringify(transactions));
+        localStorage.setItem(
+        storageName, 
+        JSON.stringify(transactions));
 
 }
 
@@ -543,8 +544,8 @@ function deleteTransaction(id) {
 }
 
 
-// FUNCTION: renderTransactions
-// Funktionen viser alle transaktionerne igen
+// renderTransactions
+// funktion er alle transaktionerne igen
 function renderTransactions() {
 
     transactionList.innerHTML = `
@@ -568,8 +569,8 @@ function renderTransactions() {
 
 // EVENT: Når formularen bliver sendt
 form.addEventListener("submit", function (event) {
-    event.preventDefault();
-
+    event.preventDefault();//forhindrer siden at genindlæses
+//henter værdier fra formularen
     const type = document.querySelector("#type").value;
     const status = document.querySelector("#status").value;
     const description = document.querySelector("#description").value;
@@ -581,20 +582,22 @@ form.addEventListener("submit", function (event) {
     const newTransaction = new Transaction(
         type, status, description, amount, category, date, recurring
     );
-
+//tilføjer den nye transaktion til listen
     transactions.push(newTransaction);
 
+//gemmer transaktionerne i LocalStorage og opdaterer visningen
     saveTransactions();
     renderTransactions();
     updateDashboard();
     renderMonthlySpending();
     renderSpendingOverview();
 
-    // Tjek det planlagte budget
+    // tjek det planlagte budget
     checkPlannedBudget();
 
     form.reset();
 });
+
 
 
 
