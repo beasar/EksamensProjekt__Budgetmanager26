@@ -242,7 +242,7 @@ function renderMonthlySpending() {
 function checkPlannedBudget() {
 
     // find alle planlagte transaktioner
-    const plannedTransactions = transactions.filter(transaction => transaction.status === "planned");
+    const plannedTransactions = transactions.filter(transaction => transaction.status === "actual" || transaction.status === "planned");
 
     // beregn planlagte indtægter
     const plannedIncome = plannedTransactions
